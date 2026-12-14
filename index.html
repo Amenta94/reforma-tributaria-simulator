@@ -534,6 +534,24 @@ table.t tr.sel td{background:var(--accent-bg)}
 .msel-i:hover{background:var(--panel2)}
 .msel-i input{margin-top:2px;accent-color:var(--accent)}
 
+.calc-mem tr.tot td{border-top:1px solid var(--line);background:var(--panel2)}
+.calc-anos tr.on td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+
+.calc-chk{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:var(--text2);padding:10px 12px;border:1px dashed var(--line2);border-radius:10px;cursor:pointer}
+.calc-chk input{margin-top:3px;accent-color:var(--accent)}
+.calc-chk b{color:var(--text)}
+.calc-comp-g{display:grid;grid-template-columns:minmax(240px,1fr) 1.4fr;gap:22px;align-items:start}
+@media(max-width:900px){.calc-comp-g{grid-template-columns:1fr}}
+.calc-comp-h .big{font-family:var(--mono);font-size:34px;font-weight:700;color:var(--accent);line-height:1.1}
+.calc-modos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+@media(max-width:760px){.calc-modos{grid-template-columns:1fr}}
+.calc-modo{display:flex;flex-direction:column;gap:3px;padding:11px 14px;border:1px solid var(--line2);border-radius:10px;cursor:pointer;background:var(--panel)}
+.calc-modo input{display:none}
+.calc-modo b{font-size:13.5px}.calc-modo span{font-size:12px;color:var(--text3);line-height:1.4}
+.calc-modo:hover{border-color:var(--accent-line)}
+.calc-modo.on{border-color:var(--accent);background:var(--accent-bg);box-shadow:0 0 0 1px var(--accent) inset}
+.calc-icms-t{font-size:12.5px;font-weight:600;color:var(--text2);margin:2px 0 8px}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1a24"><link rel="apple-touch-icon" href="icon-192.png"></head>
 <body>
@@ -4928,12 +4946,12 @@ table.t tr.sel td{background:var(--accent-bg)}
     { h: 'Importação' }, { id: 'importacoes', t: 'Central de Importações', i: 'upload' }, { id: 'importar-xml', t: 'Importador XML (NF-e · CT-e · NFS-e)', i: 'xml', cnt: () => S.xml.docs.length }, { id: 'importar-efd', t: 'Importador EFD (ICMS/IPI e Contribuições)', i: 'txt', cnt: () => S.efds.length + S.contribs.length },
     { h: 'Bases' }, { id: 'base-xml', t: 'Base de Documentos XML', i: 'db' }, { id: 'base-efd', t: 'Base de Escrituração EFD', i: 'book' },
     { h: 'Análise' }, { id: 'consolidacao', t: 'Consolidação de Operações', i: 'layers' }, { id: 'cruzamento', t: 'Cruzamento XML × EFD', i: 'merge', cnt: () => S.cruzamento ? S.cruzamento.resumo.totalDifs : '' },
-    { h: 'Reforma Tributária' }, { id: 'classificacoes', t: 'Central de Classificações', i: 'list', cnt: () => S.classTab ? S.classTab.classes.length : '' }, { id: 'motor-regras', t: 'Motor de Regras Tributárias', i: 'calc', cnt: () => S.regras.filter(r => r.ativa).length }, { id: 'analise-ncm', t: 'Análise por NCM', i: 'tag' }, { id: 'analise-nbs', t: 'Análise por NBS (serviços)', i: 'svc', cnt: () => { const n = S.xml.items.filter(i => i.tipo === 'servico').length; return n || ''; } }, { id: 'simulador', t: 'Simulador Tributário', i: 'chart' }, { id: 'simulador-cbs', t: 'Simulador CBS', i: 'calc' }, { id: 'simulador-ibs', t: 'Simulador IBS', i: 'calc' }, { id: 'imposto-seletivo', t: 'Imposto Seletivo', i: 'alert' }, { id: 'comparativo', t: 'Comparativo Atual × Reforma', i: 'swap' }, { id: 'creditos', t: 'Simulador de Créditos', i: 'download' }, { id: 'operacoes', t: 'Simulador de Operações', i: 'layers' }, { id: 'precos', t: 'Preços e Margens', i: 'tag' }, { id: 'cenarios', t: 'Cenários e Projeções', i: 'spark' }, { id: 'linha-tempo', t: 'Linha do Tempo da Transição', i: 'clock' },
+    { h: 'Reforma Tributária' }, { id: 'calculadora', t: 'Calculadora CBS/IBS', i: 'calc' }, { id: 'classificacoes', t: 'Central de Classificações', i: 'list', cnt: () => S.classTab ? S.classTab.classes.length : '' }, { id: 'motor-regras', t: 'Motor de Regras Tributárias', i: 'calc', cnt: () => S.regras.filter(r => r.ativa).length }, { id: 'analise-ncm', t: 'Análise por NCM', i: 'tag' }, { id: 'analise-nbs', t: 'Análise por NBS (serviços)', i: 'svc', cnt: () => { const n = S.xml.items.filter(i => i.tipo === 'servico').length; return n || ''; } }, { id: 'simulador', t: 'Simulador Tributário', i: 'chart' }, { id: 'simulador-cbs', t: 'Simulador CBS', i: 'calc' }, { id: 'simulador-ibs', t: 'Simulador IBS', i: 'calc' }, { id: 'imposto-seletivo', t: 'Imposto Seletivo', i: 'alert' }, { id: 'comparativo', t: 'Comparativo Atual × Reforma', i: 'swap' }, { id: 'creditos', t: 'Simulador de Créditos', i: 'download' }, { id: 'operacoes', t: 'Simulador de Operações', i: 'layers' }, { id: 'precos', t: 'Preços e Margens', i: 'tag' }, { id: 'cenarios', t: 'Cenários e Projeções', i: 'spark' }, { id: 'linha-tempo', t: 'Linha do Tempo da Transição', i: 'clock' },
     { h: 'Relatórios' }, { id: 'relatorios', t: 'Relatórios Gerenciais', i: 'book' },
     
     { h: 'Sistema' }, { id: 'projetos', t: 'Gestão de Projetos Locais', i: 'folder' }, { id: 'configuracoes', t: 'Configurações', i: 'gear' }, { id: 'autotestes', t: 'Autotestes', i: 'flask' }
   ];
-  const TITLES = { dashboard: 'Dashboard Executivo', importacoes: 'Central de Importações', 'importar-xml': 'Importador XML — NF-e, CT-e e NFS-e', 'importar-efd': 'Importador EFD — ICMS/IPI e Contribuições', 'base-xml': 'Base de Documentos XML', 'base-efd': 'Base de Escrituração EFD', consolidacao: 'Consolidação de Operações', cruzamento: 'Cruzamento XML × EFD', projetos: 'Gestão de Projetos Locais', configuracoes: 'Configurações', autotestes: 'Autotestes', roadmap: 'Roteiro das próximas fases', 'motor-regras': 'Motor de Regras Tributárias', 'analise-ncm': 'Análise por NCM', 'analise-nbs': 'Análise por NBS — serviços', simulador: 'Simulador Tributário', 'simulador-cbs': 'Simulador CBS', 'simulador-ibs': 'Simulador IBS', 'imposto-seletivo': 'Imposto Seletivo', comparativo: 'Comparativo Atual × Reforma', creditos: 'Simulador de Créditos', operacoes: 'Simulador de Operações', precos: 'Preços e Margens', cenarios: 'Cenários e Projeções', 'linha-tempo': 'Linha do Tempo da Transição', relatorios: 'Relatórios Gerenciais', classificacoes: 'Central Oficial de Classificações Tributárias' };
+  const TITLES = { calculadora: 'Calculadora CBS / IBS', dashboard: 'Dashboard Executivo', importacoes: 'Central de Importações', 'importar-xml': 'Importador XML — NF-e, CT-e e NFS-e', 'importar-efd': 'Importador EFD — ICMS/IPI e Contribuições', 'base-xml': 'Base de Documentos XML', 'base-efd': 'Base de Escrituração EFD', consolidacao: 'Consolidação de Operações', cruzamento: 'Cruzamento XML × EFD', projetos: 'Gestão de Projetos Locais', configuracoes: 'Configurações', autotestes: 'Autotestes', roadmap: 'Roteiro das próximas fases', 'motor-regras': 'Motor de Regras Tributárias', 'analise-ncm': 'Análise por NCM', 'analise-nbs': 'Análise por NBS — serviços', simulador: 'Simulador Tributário', 'simulador-cbs': 'Simulador CBS', 'simulador-ibs': 'Simulador IBS', 'imposto-seletivo': 'Imposto Seletivo', comparativo: 'Comparativo Atual × Reforma', creditos: 'Simulador de Créditos', operacoes: 'Simulador de Operações', precos: 'Preços e Margens', cenarios: 'Cenários e Projeções', 'linha-tempo': 'Linha do Tempo da Transição', relatorios: 'Relatórios Gerenciais', classificacoes: 'Central Oficial de Classificações Tributárias' };
   let route = 'dashboard';
   function navHtml() {
     return NAV.map(n => n.h ? `<h6>${esc(n.h)}</h6>` : `<a href="#${n.id}" class="${n.locked ? 'locked' : ''} ${route === n.id && !n.locked ? 'on' : ''}" title="${esc(n.t)}">${ic(n.i)}<span>${esc(n.t)}</span>${n.locked ? '<span class="ph">F' + n.locked + '</span>' : (n.cnt && n.cnt() ? '<span class="cnt">' + n.cnt() + '</span>' : '')}</a>`).join('');
@@ -6421,6 +6439,205 @@ table.t tr.sel td{background:var(--accent-bg)}
     Object.assign(o, { tipo: d.get('tipo'), ufOrig: d.get('ufOrig'), ufDest: d.get('ufDest'), ncm: String(d.get('ncm') || '').replace(/\D/g, ''), nome: String(d.get('nome') || ''), valor: m('valor'), desconto: m('desconto'), frete: m('frete'), custo: m('custo'), aliqICMS: nn('aliqICMS'), redBC: nn('redBC'), valorST: m('valorST'), aliqIPI: nn('aliqIPI'), regimePC: d.get('regimePC'), contraparte: d.get('contraparte'), destinacao: d.get('destinacao'), cenario: d.get('cenario') });
   }
 
+  /* ---------- Calculadora CBS / IBS (uma operação, com memória de cálculo) ---------- */
+  const CALC_DEF = { tipo: 'venda', ncm: '', cfop: '', ufOrig: 'SP', ufDest: 'SP', ano: 2027, qtd: '1', unit: '1.000,00', desconto: '', frete: '', seguro: '', outras: '', valorICMS: '', aliqICMS: '', redBC: '', destinacao: '*', contraparte: '*', icmsCbs: '1', modo: 'nf' };
+  const calcMoney = (s) => { s = String(s == null ? '' : s).trim().replace(/\s|R\$|%/g, ''); if (!s) return 0; if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); const v = Number(s); return isNaN(v) ? 0 : Math.round(v * 100); };
+  const calcNum = (s) => { s = String(s == null ? '' : s).trim().replace(/\s|%/g, ''); if (!s) return 0; if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); const v = Number(s); return isNaN(v) ? 0 : v; };
+  const pctF = (v) => fmtN(v || 0, 2) + '%';
+  function calcExec(c, ano, incForce) {
+    const inc = incForce === undefined ? !!c.icmsCbs : !!incForce;
+    const qtd = calcNum(c.qtd) || 0; const liquido = Math.round(qtd * calcMoney(c.unit)); const modoLiq = c.modo === 'liquido';
+    const icmsUser = String(c.valorICMS || '').trim() === '' ? null : calcMoney(c.valorICMS);
+    const o = { tipo: c.tipo, ncm: String(c.ncm || '').replace(/\D/g, ''), cfop: String(c.cfop || '').replace(/\D/g, ''), ufOrig: c.ufOrig, ufDest: c.ufDest, valor: liquido, desconto: calcMoney(c.desconto), frete: calcMoney(c.frete), aliqICMS: calcNum(c.aliqICMS), redBC: calcNum(c.redBC), valorICMS: icmsUser, valorST: 0, aliqIPI: 0, regimePC: 'nao_cumulativo', contraparte: c.contraparte, destinacao: c.destinacao };
+    const roda = () => { const { t, cfop, row } = CR.linhaOperacao(o);
+      Object.assign(row, { vSeg: calcMoney(c.seguro), vOutro: calcMoney(c.outras), contraparte: c.contraparte, destinacao: c.destinacao, tipoFornecedor: c.contraparte === 'produtor_nao_contribuinte' ? 'produtor_nc' : 'regular', partDoc: 'CALC', estab: undefined });
+      return { t, cfop, row, L: RTS_SIM.simular([row], { ano, regras: S.regras, premissas: S.premissas }).linhas[0] }; };
+    const incAplica = inc && ano >= 2027 && icmsUser === null && o.aliqICMS > 0;
+    // ICMS com CBS/IBS na própria base (entendimento SEFAZ-SP, a partir de 2027): a CBS/IBS entra na base do ICMS e o ICMS sai da base da CBS/IBS — resolve por iteração
+    const calcula = (valor) => { o.valor = valor; o.valorICMS = icmsUser; let r = roda(), icmsCbs = null;
+      if (incAplica) { const k = o.aliqICMS / 100 * (1 - (o.redBC || 0) / 100); const B0 = valor - o.desconto + o.frete; let T = 0;
+        for (let i = 0; i < 8; i++) { T = (r.L.cbs || 0) + (r.L.ibs || 0); o.valorICMS = Math.round(k * (B0 + T)); r = roda(); }
+        icmsCbs = { B0, T: (r.L.cbs || 0) + (r.L.ibs || 0), k }; }
+      return Object.assign(r, { icmsCbs }); };
+    let valor = liquido, r = calcula(valor);
+    // valor sem tributos: o ICMS é "por dentro" — o valor do produto na nota = valor líquido + ICMS
+    if (modoLiq) { for (let i = 0; i < 14; i++) { const nv = liquido + (r.row.vICMS || 0); if (nv === valor) break; valor = nv; r = calcula(valor); } }
+    return Object.assign(r, { valor, liquido, modoLiq, qtd, incAplica });
+  }
+  /** Efeito de incluir a CBS/IBS na base do ICMS: mesma operação calculada com e sem a inclusão. */
+  function calcCompHtml(c, ano) {
+    if (ano < 2027 || String(c.valorICMS || '').trim() !== '' || !(calcNum(c.aliqICMS) > 0)) return '';
+    const a = calcExec(c, ano, false), b = calcExec(c, ano, true); const m = (v) => Dec.fmt(v || 0);
+    const tA = (a.L.cbs || 0) + (a.L.ibs || 0) + (a.L.vIS || 0), tB = (b.L.cbs || 0) + (b.L.ibs || 0) + (b.L.vIS || 0);
+    const iA = a.row.vICMS || 0, iB = b.row.vICMS || 0, d = iB - iA, pc = iA ? d / iA * 100 : 0;
+    const notaA = a.L.bruto + tA, notaB = b.L.bruto + tB;
+    const linha = (l, va, vb, forte) => `<tr><td>${forte ? '<b>' + l + '</b>' : l}</td><td class="r num">${m(va)}</td><td class="r num">${forte ? '<b>' + m(vb) + '</b>' : m(vb)}</td><td class="r num" style="color:${vb - va > 0 ? 'var(--err)' : vb - va < 0 ? 'var(--cred,#2563eb)' : 'var(--text3)'}">${vb - va ? (vb - va > 0 ? '+ ' : '− ') + m(Math.abs(vb - va)) : '—'}</td></tr>`;
+    return `<div style="height:14px"></div><div class="card calc-comp"><div class="card-h"><h3>${ic('swap')} CBS e IBS na base do ICMS — o que muda em ${ano}</h3><span class="sub">${c.icmsCbs ? 'a calculadora está usando a regra com a inclusão' : 'a calculadora está usando a regra sem a inclusão'}</span></div><div class="card-b"><div class="calc-comp-g">
+      <div class="calc-comp-h"><div class="big">${d >= 0 ? '+' : '−'} R$ ${m(Math.abs(d))}</div><div class="muted" style="font-size:12.5px">${fmtN(Math.abs(pc), 1)}% sobre o ICMS sem a inclusão</div>
+        <p style="margin:12px 0 6px;font-size:14px">Nesta operação de R$ ${m(a.modoLiq ? a.liquido : a.L.bruto)}${a.modoLiq ? ' (sem tributos)' : ''}, o ICMS vai de <b>R$ ${m(iA)}</b> para <b>R$ ${m(iB)}</b> se IBS e CBS entrarem na base.</p>
+        <p class="muted" style="font-size:12px;margin:0">${a.modoLiq ? 'Como o valor sem tributos é fixo, o ICMS a mais sobe o preço da nota — é isso que muda preço de tabela, margem e a comparação entre fornecedores.' : 'Como o valor do produto na nota é fixo, o ICMS a mais reduz a base e o valor da CBS/IBS.'} Multiplique pela quantidade do ano para ver o impacto.</p></div>
+      <table class="t"><thead><tr><th></th><th class="r">Sem a inclusão</th><th class="r">Com a inclusão</th><th class="r">Diferença</th></tr></thead><tbody>
+        ${a.modoLiq ? linha('Valor do produto na nota', a.row.vItem, b.row.vItem) : ''}
+        ${linha('ICMS', iA, iB, true)}${linha('Base da CBS/IBS', a.L.base, b.L.base)}${linha('CBS', a.L.cbs, b.L.cbs)}${linha('IBS', a.L.ibs, b.L.ibs)}
+        ${linha('Total da nota (produto + CBS/IBS por fora)', notaA, notaB, true)}${linha('Carga total (ICMS + CBS + IBS' + (tA !== (a.L.cbs || 0) + (a.L.ibs || 0) ? ' + IS' : '') + ')', iA + tA, iB + tB)}</tbody></table>
+    </div></div></div>`;
+  }
+  function calcResHtml() {
+    const c = S.ui.calc; const ncm = String(c.ncm || '').replace(/\D/g, '');
+    if (ncm.length < 8) return `<div class="empty" style="padding:40px 20px;text-align:center">${ic('calc')}<h3 style="margin:10px 0 4px">Informe a NCM (8 dígitos) e o valor</h3><p class="muted">O cálculo usa as regras do Motor de Regras, as suas validações e as premissas de transição do app.</p></div>`;
+    const ano = +c.ano; const x = calcExec(c, ano); const L = x.L, r = x.row; const P = RR.premissaAno(S.premissas, ano) || {}; S.ui.calcRow = r;
+    const dif = L.diferido, isento = ['imunidade', 'isencao', 'suspensao', 'nao_incidencia'].includes(L.tipo) || ['imune', 'nao_incidencia', 'nao_simulado'].includes(L.papel);
+    const m = (v) => Dec.fmt(v || 0); const neg = (v) => v ? '− ' + m(v) : m(0); const pos = (v) => v ? '+ ' + m(v) : m(0);
+    const ibs = (L.ibs || 0), tot = (L.cbs || 0) + ibs + (L.vIS || 0);
+    const carga = L.bruto ? tot / L.bruto * 100 : 0;
+    const papelTxt = { debito: 'Débito (saída)', credito: 'Crédito (entrada)', estorno_debito: 'Crédito — devolução de venda', estorno_credito: 'Débito — devolução de compra', imune: 'Imune / suspensão', nao_incidencia: 'Não incidência', nao_simulado: 'Não simulado' }[L.papel] || L.papel;
+    const linhas = [
+      x.modoLiq ? ['Valor sem tributos (informado)', fmtN(x.qtd, 4).replace(/,?0+$/, '') + ' × ' + m(calcMoney(c.unit)), m(x.liquido), ''] : null, x.modoLiq ? ['(+) ICMS por dentro', 'o ICMS integra o preço do produto na nota', pos(r.vItem - x.liquido), ''] : null,
+      [x.modoLiq ? '= Valor do produto na nota' : 'Valor dos produtos', x.modoLiq ? '' : fmtN(x.qtd, 4).replace(/,?0+$/, '') + ' × ' + m(calcMoney(c.unit)), m(r.vItem), x.modoLiq ? 'b' : ''],
+      ['(−) Desconto incondicional', '', neg(r.vDesc), ''], ['(+) Frete', '', pos(r.vFrete), ''], ['(+) Seguro', '', pos(r.vSeg), ''], ['(+) Outras despesas acessórias', '', pos(r.vOutro), ''],
+      ['= Valor da operação', '', m(L.bruto), 'b'],
+      ['(−) ICMS próprio', (r.vICMS ? (x.icmsCbs ? 'ICMS ' + m(r.vICMS) + ' = (' + m(x.icmsCbs.B0) + ' + CBS/IBS ' + m(x.icmsCbs.T) + ') × ' + fmtN(x.icmsCbs.k * 100, 4).replace(/,?0+$/, '') + '% · ' : 'ICMS ' + m(r.vICMS) + ' · ') + 'abatido ' + fmtN((P.icmsFator || 0) * 100, 0) + '% (' + ano + ')' : 'sem ICMS informado'), neg(L.exclICMS), ''],
+      ['(−) PIS/COFINS', L.exclPisCof ? 'só em 2026' : (ano >= 2027 ? 'extintos a partir de 2027' : ''), neg(L.exclPisCof), ''],
+      L.exclISS ? ['(−) ISS', '', neg(L.exclISS), ''] : null,
+      L.vIS ? ['(+) Imposto Seletivo', '', pos(L.vIS), ''] : null,
+      ['= Base de cálculo CBS/IBS', '', m(L.base), 'b']].filter(Boolean);
+    const aliq = [
+      ['CBS', pctF(P.cbs), L.pRed ? pctF(L.pRed) : '—', pctF(L.aCBS), m(L.cbs)],
+      ['IBS estadual (' + (x.row.dir === 'S' ? c.ufDest : c.ufOrig) + ')', pctF(P.ibsUF), L.pRed ? pctF(L.pRed) : '—', pctF(L.aUF), m(L.ibsUF)],
+      ['IBS municipal', pctF(P.ibsMun), L.pRed ? pctF(L.pRed) : '—', pctF(L.aMun), m(L.ibsMun)]];
+    const anos = (S.premissas || []).map(p => p.ano).filter(a => a >= 2026 && a <= 2033);
+    const traj = anos.map(a => { const y = a === ano ? x : calcExec(c, a); const l = y.L; const tt = (l.cbs || 0) + (l.ibs || 0) + (l.vIS || 0); return `<tr class="${a === ano ? 'on' : ''}"><td><b>${a}</b></td><td class="r num">${pctF(l.aCBS)}</td><td class="r num">${pctF(l.aIBS)}</td><td class="r num">${m(l.base)}</td><td class="r num">${m(l.cbs)}</td><td class="r num">${m(l.ibs)}</td><td class="r num"><b>${m(tt)}</b></td><td class="r num">${l.bruto ? fmtN(tt / l.bruto * 100, 2) + '%' : '—'}</td></tr>`; }).join('');
+    const msgs = [].concat(L.avisos || []).concat(dif ? ['Operação com diferimento: o imposto fica para a etapa seguinte; o valor é mostrado apenas como referência.'] : []).concat(ano === 2026 ? ['2026 é ano de teste: CBS 0,9% e IBS 0,1% destacados, compensáveis com PIS/COFINS ou dispensados se cumpridas as obrigações acessórias (LC 214/2025, art. 348).'] : []);
+    // passo a passo em "voltas" quando a CBS/IBS entra na base do ICMS
+    let voltasHtml = '', voltasTxt = [];
+    if (x.icmsCbs) {
+      const k = x.icmsCbs.k, B0 = x.icmsCbs.B0, f = P.icmsFator || 0, a = ((L.aCBS || 0) + (L.aIBS || 0)) / 100, br = L.bruto, pk = fmtN(k * 100, 4).replace(/,?0+$/, '') + '%', pa = fmtN(a * 100, 4).replace(/,?0+$/, '') + '%';
+      const fs = f !== 1 ? ' × ' + fmtN(f * 100, 0) + '%' : '';
+      let icms = Math.round(k * B0), T = Math.round(a * (br - Math.round(icms * f))); const vs = [[1, 'Conta normal (sem a CBS/IBS na base)', m(B0) + ' × ' + pk + ' = ' + m(icms), '(' + m(br) + ' − ' + m(icms) + fs + ') × ' + pa + ' = ' + m(T)]];
+      for (let i = 2; i <= 8; i++) { const ni = Math.round(k * (B0 + T)); const nT = Math.round(a * (br - Math.round(ni * f))); vs.push([i, i === 2 ? 'A CBS/IBS entra na base do ICMS' : 'Refazendo com os valores novos', '(' + m(B0) + ' + ' + m(T) + ') × ' + pk + ' = ' + m(ni), '(' + m(br) + ' − ' + m(ni) + fs + ') × ' + pa + ' = ' + m(nT)]); const fim = nT === T; icms = ni; T = nT; if (fim) break; }
+      voltasHtml = `<div style="height:12px"></div><div class="calc-voltas"><div class="calc-icms-t">Como o ICMS foi calculado com a CBS/IBS na base — em voltas, até os valores pararem de mudar</div>
+        <table class="t"><thead><tr><th>Volta</th><th>ICMS</th><th>CBS + IBS</th></tr></thead><tbody>${vs.map((v, j) => `<tr class="${j === vs.length - 1 ? 'tot' : ''}"><td><b>${v[0]}ª</b><div class="muted" style="font-size:11.5px">${esc(v[1])}</div></td><td class="num" style="font-size:12.5px">${v[2]}</td><td class="num" style="font-size:12.5px">${v[3]}</td></tr>`).join('')}</tbody></table>
+        <p class="muted" style="font-size:12px;margin:6px 0 0">Quando a CBS + IBS se repete, a conta fechou: ICMS <b>${m(r.vICMS)}</b> e CBS + IBS <b>${m((L.cbs || 0) + (L.ibs || 0))}</b>. A diferença de 1 centavo entre a volta e o resultado, quando houver, vem do arredondamento de cada tributo separado.</p></div>`;
+      voltasTxt = ['', 'Voltas (CBS/IBS na base do ICMS):'].concat(vs.map(v => v[0] + 'ª volta — ICMS: ' + v[2] + ' | CBS+IBS: ' + v[3]));
+    }
+    S.ui.calcTxt = [`Calculadora CBS/IBS — ${ano}`, `NCM ${RTS_NCM.fmt(ncm)} — ${RTS_NCM.descricao(ncm) || ''}`, `Operação: ${(CR.TIPOS_OP[c.tipo] || {}).nome || c.tipo} · CFOP ${x.cfop} · ${c.ufOrig} → ${c.ufDest}`, `Enquadramento: ${L.regra} · CST ${L.cst} · cClassTrib ${L.cClassTrib}`, '', ...linhas.map(l => l[0] + (l[1] ? ' [' + l[1] + ']' : '') + ': ' + l[2]), '', ...aliq.map(a => `${a[0]}: alíquota ${a[1]} · redução ${a[2]} · efetiva ${a[3]} → ${a[4]}`), L.vIS ? 'Imposto Seletivo: ' + m(L.vIS) : '', `Total CBS + IBS${L.vIS ? ' + IS' : ''}: ${m(tot)} (carga efetiva ${fmtN(carga, 2)}% sobre o valor da operação)`].filter(s => s !== '').concat(voltasTxt).join('\n');
+    const subA = (cheia, efet) => L.pRed ? pctF(cheia) + ' − redução ' + fmtN(L.pRed, 0) + '% = <b>' + pctF(efet) + '</b>' : 'alíquota ' + pctF(efet);
+    const aviso0 = L.pRed >= 100 ? `<div class="notice info" style="margin-bottom:12px">${ic('info')}<div><b>Alíquota zero:</b> ${esc(L.regra)} — redução de 100% da CBS e do IBS (CST ${esc(L.cst)}, cClassTrib ${esc(L.cClassTrib)}). A base é calculada (${m(L.base)}), mas o imposto devido é R$ 0,00.</div></div>` : (isento ? `<div class="notice info" style="margin-bottom:12px">${ic('info')}<div><b>Sem cobrança de CBS/IBS:</b> ${esc(L.regra)} (CST ${esc(L.cst)}, cClassTrib ${esc(L.cClassTrib)}).</div></div>` : '');
+    return aviso0 + `<div class="grid g4">${x.modoLiq ? kpi('Preço do produto na nota', '<small>R$</small>' + m(r.vItem), 'líquido ' + m(x.liquido) + ' + ICMS ' + m(r.vICMS) + ' · base CBS/IBS ' + m(L.base), 'calc') : kpi('Base de cálculo', '<small>R$</small>' + m(L.base), 'valor da operação ' + m(L.bruto), 'calc')}${kpi('CBS', '<small>R$</small>' + m(L.cbs), subA(P.cbs, L.aCBS), 'chart')}${kpi('IBS (UF + município)', '<small>R$</small>' + m(ibs), subA((P.ibsUF || 0) + (P.ibsMun || 0), L.aIBS), 'chart')}${kpi('Total' + (L.vIS ? ' com IS' : ''), '<small>R$</small>' + m(tot), 'carga ' + fmtN(carga, 2) + '% · ' + esc(papelTxt), 'check')}</div>
+      ${calcCompHtml(c, ano)}
+      <div style="height:14px"></div>
+      <div class="grid g2">
+        <div class="card"><div class="card-h"><h3>${ic('list')} Memória de cálculo — ${ano}</h3><span class="r"><button class="btn sm" data-act="calc-copiar">${ic('download')} Copiar</button></span></div><div class="card-b">
+          <table class="t calc-mem"><tbody>${linhas.map(l => `<tr class="${l[3] === 'b' ? 'tot' : ''}"><td>${l[3] === 'b' ? '<b>' + esc(l[0]) + '</b>' : esc(l[0])}${l[1] ? '<div class="muted" style="font-size:11.5px">' + esc(l[1]) + '</div>' : ''}</td><td class="r num">${l[3] === 'b' ? '<b>' + l[2] + '</b>' : l[2]}</td></tr>`).join('')}</tbody></table>
+          ${voltasHtml}
+          <div style="height:10px"></div>
+          <table class="t"><thead><tr><th>Tributo</th><th class="r">Alíquota ${ano}</th><th class="r">Redução</th><th class="r">Efetiva</th><th class="r">Valor</th></tr></thead><tbody>${aliq.map(a => `<tr><td>${esc(a[0])}</td><td class="r num">${a[1]}</td><td class="r num">${a[2]}</td><td class="r num">${a[3]}</td><td class="r num"><b>${a[4]}</b></td></tr>`).join('')}
+          ${L.vIS ? `<tr><td>Imposto Seletivo</td><td class="r num">${L.aIS != null ? pctF(L.aIS) : '—'}</td><td class="r">—</td><td class="r">—</td><td class="r num"><b>${m(L.vIS)}</b></td></tr>` : ''}
+          <tr class="tot"><td><b>Total</b></td><td></td><td></td><td class="r num"><b>${pctF((L.aCBS || 0) + (L.aIBS || 0))}</b></td><td class="r num"><b>${m(tot)}</b></td></tr></tbody></table>
+          <p class="muted" style="font-size:12px;margin:10px 0 0">Valor da nota com CBS/IBS por fora: <b>${m(L.bruto + tot)}</b>. ${isento ? 'Operação sem cobrança efetiva de CBS/IBS neste enquadramento.' : ''}</p>
+        </div></div>
+        <div class="card"><div class="card-h"><h3>${ic('tag')} Enquadramento</h3><span class="r">${sitBadge(L)}</span></div><div class="card-b">
+          <dl class="kv"><dt>NCM</dt><dd><span class="mono">${RTS_NCM.fmt(ncm)}</span> — ${esc(RTS_NCM.descricao(ncm) || 'não encontrada na tabela NCM')}</dd>
+          <dt>Operação</dt><dd>${esc((CR.TIPOS_OP[c.tipo] || {}).nome || c.tipo)} · CFOP <span class="mono">${x.cfop}</span> · ${esc(c.ufOrig)} → ${esc(c.ufDest)}</dd>
+          <dt>Apuração</dt><dd>${esc(papelTxt)}</dd>
+          <dt>Regra</dt><dd><b>${esc(L.regra || '—')}</b></dd>
+          <dt>CST / cClassTrib</dt><dd class="mono">${esc(L.cst || '—')} / ${esc(L.cClassTrib || '—')}</dd>
+          ${L.descOficial ? `<dt>Descrição oficial</dt><dd style="font-size:12.5px">${esc(L.descOficial)}</dd>` : ''}
+          <dt>Fundamento da alíquota</dt><dd style="font-size:12.5px">${esc(P.fonte || '')}${P.tipoCbs === 'premissa' ? ' <span class="badge warn">premissa</span>' : ' <span class="badge ok">lei</span>'}</dd></dl>
+          ${msgs.map(t => `<div class="notice ${String(t).includes('NECESSITA') ? 'err' : 'warn'}" style="margin-top:8px">${ic('alert')}<div>${esc(t)}</div></div>`).join('')}
+          <p class="muted" style="font-size:12px;margin:10px 0 0">Para mudar o enquadramento deste NCM, valide outra opção na Central de Classificações ou edite a regra no Motor de Regras — a calculadora usa sempre as suas regras.</p>
+        </div></div>
+      </div>
+      <div style="height:14px"></div>
+      <div class="card"><div class="card-h"><h3>${ic('chart')} Mesma operação de 2026 a 2033</h3><span class="sub">alíquotas da tabela de transição (Motor de Regras → Premissas)</span></div><div class="card-b" style="overflow:auto">
+        <table class="t calc-anos"><thead><tr><th>Ano</th><th class="r">CBS efetiva</th><th class="r">IBS efetivo</th><th class="r">Base</th><th class="r">CBS</th><th class="r">IBS</th><th class="r">Total</th><th class="r">Carga</th></tr></thead><tbody>${traj}</tbody></table></div></div>`;
+  }
+  /** Relatório da calculadora (mesma estrutura dos relatórios gerenciais) para exportar em Excel ou PDF. */
+  function calcReport() {
+    const c = S.ui.calc; const ano = +c.ano; const x = calcExec(c, ano); const L = x.L, r = x.row; const P = RR.premissaAno(S.premissas, ano) || {};
+    const ncm = String(c.ncm || '').replace(/\D/g, ''); const money = (v) => 'R$ ' + Dec.fmt(v || 0); const tot = (L.cbs || 0) + (L.ibs || 0) + (L.vIS || 0);
+    const R = { titulo: 'Calculadora CBS/IBS — memória de cálculo ' + ano, subtitulo: 'Reforma Tributária Simulator — ' + S.config.projeto,
+      meta: [['NCM', RTS_NCM.fmt(ncm) + ' — ' + (RTS_NCM.descricao(ncm) || '')], ['Operação', ((CR.TIPOS_OP[c.tipo] || {}).nome || c.tipo) + ' · CFOP ' + x.cfop + ' · ' + c.ufOrig + ' → ' + c.ufDest], ['Ano', String(ano)],
+        ['Valor informado', x.modoLiq ? 'Valor sem tributos (formar preço) — ' + money(x.liquido) : 'Valor do produto na nota — ' + money(r.vItem)],
+        ['Base do ICMS (2027+)', c.icmsCbs ? 'Produto + CBS/IBS (entendimento SEFAZ-SP)' : 'Só o valor do produto'],
+        ['Enquadramento', (L.regra || '—') + ' · CST ' + (L.cst || '—') + ' · cClassTrib ' + (L.cClassTrib || '—')], ['Fundamento da alíquota', P.fonte || ''], ['Gerado em', new Date().toLocaleString('pt-BR')]],
+      avisos: [].concat(L.avisos || []), secoes: [] };
+    R.secoes.push({ titulo: 'Resumo', tipo: 'kpis', itens: [{ l: x.modoLiq ? 'Preço do produto na nota' : 'Valor da operação', v: money(x.modoLiq ? r.vItem : L.bruto), raw: (x.modoLiq ? r.vItem : L.bruto) / 100, rawType: 'money' }, { l: 'Base de cálculo CBS/IBS', v: money(L.base), raw: L.base / 100, rawType: 'money' }, { l: 'CBS', v: money(L.cbs), raw: (L.cbs || 0) / 100, rawType: 'money' }, { l: 'IBS', v: money(L.ibs), raw: (L.ibs || 0) / 100, rawType: 'money' }, { l: 'ICMS próprio', v: money(r.vICMS), raw: (r.vICMS || 0) / 100, rawType: 'money' }, { l: 'Total CBS + IBS' + (L.vIS ? ' + IS' : ''), v: money(tot), raw: tot / 100, rawType: 'money' }, { l: 'Carga efetiva', v: (L.bruto ? fmtN(tot / L.bruto * 100, 2) : '0') + '%' }] });
+    const mem = [];
+    if (x.modoLiq) { mem.push({ e: 'Valor sem tributos (informado)', d: fmtN(x.qtd, 4).replace(/,?0+$/, '') + ' × ' + Dec.fmt(calcMoney(c.unit)), v: x.liquido }); mem.push({ e: '(+) ICMS por dentro', d: 'o ICMS integra o preço do produto', v: r.vItem - x.liquido }); }
+    mem.push({ e: x.modoLiq ? '= Valor do produto na nota' : 'Valor dos produtos', d: x.modoLiq ? '' : fmtN(x.qtd, 4).replace(/,?0+$/, '') + ' × ' + Dec.fmt(calcMoney(c.unit)), v: r.vItem });
+    if (r.vDesc) mem.push({ e: '(−) Desconto incondicional', d: '', v: -r.vDesc }); if (r.vFrete) mem.push({ e: '(+) Frete', d: '', v: r.vFrete }); if (r.vSeg) mem.push({ e: '(+) Seguro', d: '', v: r.vSeg }); if (r.vOutro) mem.push({ e: '(+) Outras despesas', d: '', v: r.vOutro });
+    mem.push({ e: '= Valor da operação', d: '', v: L.bruto });
+    mem.push({ e: '(−) ICMS próprio', d: (x.icmsCbs ? 'ICMS ' + Dec.fmt(r.vICMS) + ' = (' + Dec.fmt(x.icmsCbs.B0) + ' + CBS/IBS ' + Dec.fmt(x.icmsCbs.T) + ') × ' + fmtN(x.icmsCbs.k * 100, 4).replace(/,?0+$/, '') + '%' : 'ICMS ' + Dec.fmt(r.vICMS || 0)) + ' · abatido ' + fmtN((P.icmsFator || 0) * 100, 0) + '% (' + ano + ')', v: -(L.exclICMS || 0) });
+    if (L.exclPisCof) mem.push({ e: '(−) PIS/COFINS', d: 'só em 2026', v: -L.exclPisCof }); if (L.exclISS) mem.push({ e: '(−) ISS', d: '', v: -L.exclISS }); if (L.vIS) mem.push({ e: '(+) Imposto Seletivo', d: '', v: L.vIS });
+    mem.push({ e: '= Base de cálculo CBS/IBS', d: '', v: L.base });
+    R.secoes.push({ titulo: 'Memória de cálculo', aba: 'Memória', tipo: 'tabela', total: false, cols: [{ k: 'e', t: 'Etapa' }, { k: 'd', t: 'Detalhe' }, { k: 'v', t: 'Valor (R$)', type: 'money' }], rows: mem });
+    R.secoes.push({ titulo: 'Alíquotas e valores — ' + ano, aba: 'Alíquotas', tipo: 'tabela', total: false, cols: [{ k: 't', t: 'Tributo' }, { k: 'a', t: 'Alíquota do ano (%)', type: 'num', d: 2 }, { k: 'r', t: 'Redução (%)', type: 'num', d: 2 }, { k: 'f', t: 'Alíquota efetiva (%)', type: 'num', d: 2 }, { k: 'v', t: 'Valor (R$)', type: 'money' }],
+      rows: [{ t: 'CBS', a: P.cbs || 0, r: L.pRed || 0, f: L.aCBS || 0, v: L.cbs || 0 }, { t: 'IBS estadual', a: P.ibsUF || 0, r: L.pRed || 0, f: L.aUF || 0, v: L.ibsUF || 0 }, { t: 'IBS municipal', a: P.ibsMun || 0, r: L.pRed || 0, f: L.aMun || 0, v: L.ibsMun || 0 }].concat(L.vIS ? [{ t: 'Imposto Seletivo', a: L.aIS || 0, r: 0, f: L.aIS || 0, v: L.vIS }] : []).concat([{ t: 'Total', a: '', r: '', f: (L.aCBS || 0) + (L.aIBS || 0), v: tot }]) });
+    if (x.icmsCbs) { const k = x.icmsCbs.k, B0 = x.icmsCbs.B0, f = P.icmsFator || 0, a = ((L.aCBS || 0) + (L.aIBS || 0)) / 100, br = L.bruto; const vs = []; let icms = Math.round(k * B0), T = Math.round(a * (br - Math.round(icms * f)));
+      vs.push({ n: '1ª — conta normal', i: icms, ic: Dec.fmt(B0) + ' × ' + fmtN(k * 100, 2) + '%', t: T, tc: '(' + Dec.fmt(br) + ' − ' + Dec.fmt(icms) + ') × ' + fmtN(a * 100, 2) + '%' });
+      for (let i = 2; i <= 8; i++) { const ni = Math.round(k * (B0 + T)); const nT = Math.round(a * (br - Math.round(ni * f))); vs.push({ n: i + 'ª' + (i === 2 ? ' — CBS/IBS entra na base' : ' — refazendo'), i: ni, ic: '(' + Dec.fmt(B0) + ' + ' + Dec.fmt(T) + ') × ' + fmtN(k * 100, 2) + '%', t: nT, tc: '(' + Dec.fmt(br) + ' − ' + Dec.fmt(ni) + ') × ' + fmtN(a * 100, 2) + '%' }); const fim = nT === T; icms = ni; T = nT; if (fim) break; }
+      R.secoes.push({ titulo: 'ICMS com a CBS/IBS na base — voltas até fechar', aba: 'Voltas', tipo: 'tabela', total: false, cols: [{ k: 'n', t: 'Volta' }, { k: 'ic', t: 'Conta do ICMS' }, { k: 'i', t: 'ICMS (R$)', type: 'money' }, { k: 'tc', t: 'Conta da CBS + IBS' }, { k: 't', t: 'CBS + IBS (R$)', type: 'money' }], rows: vs }); }
+    if (ano >= 2027 && String(c.valorICMS || '').trim() === '' && calcNum(c.aliqICMS) > 0) { const a = calcExec(c, ano, false), b = calcExec(c, ano, true); const t = (y) => (y.L.cbs || 0) + (y.L.ibs || 0) + (y.L.vIS || 0);
+      R.secoes.push({ titulo: 'CBS e IBS na base do ICMS — sem × com a inclusão', aba: 'Com x sem inclusão', tipo: 'tabela', total: false, cols: [{ k: 'l', t: 'Item' }, { k: 'a', t: 'Sem a inclusão (R$)', type: 'money' }, { k: 'b', t: 'Com a inclusão (R$)', type: 'money' }, { k: 'd', t: 'Diferença (R$)', type: 'money' }],
+        rows: [['Valor do produto na nota', a.row.vItem, b.row.vItem], ['ICMS', a.row.vICMS || 0, b.row.vICMS || 0], ['Base da CBS/IBS', a.L.base, b.L.base], ['CBS', a.L.cbs || 0, b.L.cbs || 0], ['IBS', a.L.ibs || 0, b.L.ibs || 0], ['Total da nota (produto + CBS/IBS)', a.L.bruto + t(a), b.L.bruto + t(b)], ['Carga total (ICMS + CBS + IBS)', (a.row.vICMS || 0) + t(a), (b.row.vICMS || 0) + t(b)]].map(([l, va, vb]) => ({ l, a: va, b: vb, d: vb - va })) }); }
+    const anos = (S.premissas || []).map(p => p.ano).filter(a => a >= 2026 && a <= 2033);
+    R.secoes.push({ titulo: 'Mesma operação de 2026 a 2033', aba: '2026 a 2033', tipo: 'tabela', total: false, cols: [{ k: 'ano', t: 'Ano' }, { k: 'ac', t: 'CBS efetiva (%)', type: 'num', d: 2 }, { k: 'ai', t: 'IBS efetivo (%)', type: 'num', d: 2 }, { k: 'icms', t: 'ICMS (R$)', type: 'money' }, { k: 'base', t: 'Base CBS/IBS (R$)', type: 'money' }, { k: 'cbs', t: 'CBS (R$)', type: 'money' }, { k: 'ibs', t: 'IBS (R$)', type: 'money' }, { k: 'tot', t: 'Total (R$)', type: 'money' }, { k: 'carga', t: 'Carga (%)', type: 'num', d: 2 }],
+      rows: anos.map(a => { const y = calcExec(c, a); const l = y.L; const tt = (l.cbs || 0) + (l.ibs || 0) + (l.vIS || 0); return { ano: String(a), ac: l.aCBS || 0, ai: l.aIBS || 0, icms: y.row.vICMS || 0, base: l.base, cbs: l.cbs || 0, ibs: l.ibs || 0, tot: tt, carga: l.bruto ? +(tt / l.bruto * 100).toFixed(2) : 0 }; }) });
+    return R;
+  }
+  async function exportCalc(fmt) {
+    const c = S.ui.calc; if (!c || String(c.ncm || '').replace(/\D/g, '').length < 8) { toast('warn', 'Informe a NCM antes de exportar.'); return; }
+    const R = calcReport(); const nome = 'calculadora-cbs-ibs-' + String(c.ncm).replace(/\D/g, '') + '-' + c.ano + '-' + stamp();
+    await saveFile(nome + '.' + fmt, fmt === 'xlsx' ? await RTS_XLSX.gerar(R) : REP.pdf(R)); toast('ok', 'Arquivo ' + fmt.toUpperCase() + ' gerado.');
+  }
+  PAGES.calculadora = () => {
+    const c = S.ui.calc = S.ui.calc || Object.assign({}, CALC_DEF);
+    const opt = (arr, v) => arr.map(([k, l]) => `<option value="${esc(k)}" ${String(v) === String(k) ? 'selected' : ''}>${esc(l)}</option>`).join('');
+    const tipos = Object.keys(CR.TIPOS_OP).map(k => [k, CR.TIPOS_OP[k].nome]);
+    const ufs = UFS.map(u => [u, u]); const anos = (S.premissas || []).map(p => [p.ano, p.ano]);
+    const inp = (k, l, ph, w) => `<label class="f"${w ? ' style="' + w + '"' : ''}><span>${l}</span><input class="inp" name="${k}" value="${esc(c[k] || '')}" placeholder="${esc(ph || '')}" autocomplete="off"></label>`;
+    const ncmD = String(c.ncm || '').replace(/\D/g, '');
+    return `<div class="card hero" style="margin-bottom:14px"><div style="flex:1;min-width:280px"><h2>${ic('calc')} Calculadora CBS / IBS</h2><p class="muted" style="margin:6px 0 0">Cálculo de uma operação com memória linha a linha: base de cálculo (com a exclusão do ICMS na transição), enquadramento pelo Motor de Regras, alíquotas do ano e a mesma operação de 2026 a 2033. Os valores mudam enquanto você digita.</p></div><div class="row"><button class="btn pri" data-act="calc-xlsx">${ic('download')} Excel</button><button class="btn" data-act="calc-pdf">${ic('download')} PDF</button><button class="btn ghost" data-act="calc-limpar">${ic('trash')} Limpar</button></div></div>
+      <form id="calcForm" class="card" onsubmit="return false"><div class="card-b">
+        <div class="calc-modos">${[['nf', 'Conferir uma nota', 'Digito o valor do produto como está na NF-e. O ICMS já está dentro dele.'], ['liquido', 'Formar preço de venda', 'Digito quanto quero receber limpo. O app soma o ICMS e diz o preço da nota.']].map(([v, t, d]) => `<label class="calc-modo ${c.modo === v ? 'on' : ''}"><input type="radio" name="modo" value="${v}" ${c.modo === v ? 'checked' : ''}><b>${t}</b><span>${d}</span></label>`).join('')}</div>
+        <div class="grid g4" style="margin-bottom:12px">
+          <label class="f"><span>Operação</span><select class="sel" name="tipo">${opt(tipos, c.tipo)}</select></label>
+          <label class="f"><span>NCM * — código ou nome do produto</span><div style="position:relative"><input class="inp" name="ncm" id="calcNcm" value="${esc(c.ncm || '')}" placeholder="ex.: 0201.30.00 ou carne bovina desossada" autocomplete="off"><div class="nx-sug" id="calcSug"></div></div><small class="muted" id="calcNcmD" style="font-size:11.5px;min-height:15px">${ncmD.length >= 4 ? esc(RTS_NCM.descricao(ncmD) || 'NCM não encontrada') : ''}</small></label>
+          ${inp('cfop', 'CFOP (opcional)', 'automático pela operação')}
+          <label class="f"><span>Ano</span><select class="sel" name="ano">${opt(anos, c.ano)}</select></label>
+        </div>
+        <div class="grid g4" style="margin-bottom:12px">
+          <label class="f"><span>UF de origem</span><select class="sel" name="ufOrig">${opt(ufs, c.ufOrig)}</select></label>
+          <label class="f"><span>UF de destino</span><select class="sel" name="ufDest">${opt(ufs, c.ufDest)}</select></label>
+          <label class="f"><span>Contraparte</span><select class="sel" name="contraparte">${opt([['*', 'Qualquer'], ['contribuinte', 'Contribuinte'], ['consumidor', 'Consumidor final'], ['produtor_nao_contribuinte', 'Produtor rural não contribuinte']], c.contraparte)}</select></label>
+          <label class="f"><span>Destinação</span><select class="sel" name="destinacao">${opt([['*', 'Qualquer'], ['humano', 'Consumo humano'], ['pecuaria', 'Pecuária / alimentação animal'], ['pet', 'Animais domésticos (pet)']], c.destinacao)}</select></label>
+        </div>
+        <div class="grid g4" style="margin-bottom:12px">${inp('qtd', 'Quantidade', '1')}${inp('unit', c.modo === 'liquido' ? 'Valor líquido que quero receber (R$)' : 'Valor do produto na nota (R$)', '0,00')}${inp('desconto', 'Desconto incondicional (R$)', '0,00')}</div>
+        <div class="grid g4" style="margin-bottom:12px">${inp('frete', 'Frete (R$)', '0,00')}${inp('seguro', 'Seguro (R$)', '0,00')}${inp('outras', 'Outras despesas (R$)', '0,00')}<span></span></div>
+        <div class="grid g4" style="margin-bottom:12px">${inp('aliqICMS', 'Alíq. ICMS (%)', '0')}${inp('redBC', 'Red. BC ICMS (%)', '0')}${inp('valorICMS', 'ou ICMS próprio (R$)', 'calculado pela alíquota')}<span></span></div>
+        <div class="calc-icms"><div class="calc-icms-t">A partir de 2027, o ICMS é calculado sobre:</div><div class="calc-modos">${[['', 'Só o valor do produto', 'Regra de antes da reforma.'], ['1', 'Produto + CBS/IBS', 'Entendimento da SEFAZ-SP (Consultas 32.303/2025 e 32.931/2025). ICMS um pouco maior.']].map(([v, t, d]) => `<label class="calc-modo ${(c.icmsCbs ? '1' : '') === v ? 'on' : ''}"><input type="radio" name="icmsCbs" value="${v}" ${(c.icmsCbs ? '1' : '') === v ? 'checked' : ''}><b>${t}</b><span>${d}</span></label>`).join('')}</div></div>
+      </div></form>
+      <div style="height:14px"></div><div id="calcRes">${calcResHtml()}</div>`;
+  };
+  AFTER.calculadora = () => {
+    const f = $('#calcForm'); if (!f) return; let tm = null;
+    const ler = () => { const d = new FormData(f); const c = S.ui.calc; for (const k of Object.keys(CALC_DEF)) if (d.has(k)) c[k] = String(d.get(k)); c.icmsCbs = String(d.get('icmsCbs') || ''); c.ano = +c.ano; };
+    const atual = () => { ler(); const nd = String(S.ui.calc.ncm || '').replace(/\D/g, ''); const el = $('#calcNcmD'); if (el) el.textContent = nd.length >= 4 ? (RTS_NCM.descricao(nd) || 'NCM não encontrada') : ''; const res = $('#calcRes'); if (res) { try { res.innerHTML = calcResHtml(); } catch (e) { res.innerHTML = `<div class="notice err">${ic('alert')}<div>${esc(e.message)}</div></div>`; } } };
+    const phIcms = () => { const i = f.querySelector('[name=valorICMS]'); const r = S.ui.calcRow; if (i) i.placeholder = r && r.vICMS && String(S.ui.calc.valorICMS || '').trim() === '' ? 'calculado: ' + Dec.fmt(r.vICMS) : 'calculado pela alíquota'; };
+    const atual0 = atual; const atualP = () => { atual0(); phIcms(); }; phIcms();
+    const ni = $('#calcNcm'), box = $('#calcSug'); let itens = [], sel = -1, tn = null;
+    const draw = () => { box.innerHTML = itens.map((a, i) => `<div class="it ${i === sel ? 'on' : ''}" data-n="${a.ncm}"><span class="mono">${a.fmt}</span><span class="d">${esc(a.descricao)}</span></div>`).join(''); box.classList.toggle('open', itens.length > 0); };
+    const pick = (n) => { ni.value = RTS_NCM.fmt(n); itens = []; draw(); atualP(); };
+    if (ni) {
+      ni.addEventListener('input', () => { clearTimeout(tn); tn = setTimeout(() => { const v = ni.value.trim(); const d = v.replace(/[\s.]/g, ''); itens = v.length >= 2 && !/^\d{8}$/.test(d) ? RTS_NCM.buscar(v, 10) : []; sel = -1; draw(); }, 120); });
+      ni.addEventListener('keydown', (e) => { if (!itens.length) return; if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(itens.length - 1, sel + 1); draw(); } else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); draw(); } else if (e.key === 'Enter') { e.preventDefault(); pick(itens[Math.max(0, sel)].ncm); } else if (e.key === 'Escape') { itens = []; draw(); } });
+      box.addEventListener('mousedown', (e) => { const it = e.target.closest('.it'); if (it) { e.preventDefault(); pick(it.dataset.n); } });
+      ni.addEventListener('blur', () => setTimeout(() => box.classList.remove('open'), 150));
+    }
+    f.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(atualP, 180); });
+    f.addEventListener('change', (e) => { clearTimeout(tm); if (e.target && (e.target.name === 'modo' || e.target.name === 'icmsCbs')) { ler(); render(); return; } atualP(); });
+  };
   PAGES.precos = () => {
     const p = S.ui.preco = S.ui.preco || { ncm: '16010000', custo: 100000, despesasPct: 10, margemPct: 15, aliqICMS: 18, regimePC: 'nao_cumulativo', contraparte: '*', destinacao: '*' };
     const rows = ANOS.map(ano => { const f = CR.formarPreco(Object.assign({}, p, { ano }), { regras: S.regras, premissas: S.premissas }); return Object.assign({ ano }, f); });
@@ -6836,6 +7053,10 @@ table.t tr.sel td{background:var(--accent-bg)}
       case 'cen-edit': { const c = S.cenarios.find(x => x.id === el.dataset.id); if (c) cenForm(JSON.parse(JSON.stringify(c)), false); break; }
       case 'cen-dup': { const c = S.cenarios.find(x => x.id === el.dataset.id); if (c) { const n = RTS_SCEN.novoCenario(Object.assign(JSON.parse(JSON.stringify(c)), { id: undefined, base: false, nome: c.nome + ' (cópia)', cor: RTS_SCEN.CORES[S.cenarios.length % RTS_SCEN.CORES.length] })); n.id = 'cen-' + Math.random().toString(36).slice(2, 8); cenForm(n, true); } break; }
       case 'cen-del': { const c = S.cenarios.find(x => x.id === el.dataset.id); if (c && await confirmBox('Excluir cenário?', esc(c.nome), 'Excluir', true)) { S.cenarios = S.cenarios.filter(x => x !== c); if (S.cenarioAtivo === c.id) S.cenarioAtivo = 'cen-base'; S.dirty = true; render(); } break; }
+      case 'calc-xlsx': await exportCalc('xlsx'); break;
+      case 'calc-pdf': await exportCalc('pdf'); break;
+      case 'calc-limpar': S.ui.calc = Object.assign({}, CALC_DEF); render(); break;
+      case 'calc-copiar': try { await navigator.clipboard.writeText(S.ui.calcTxt || ''); toast('ok', 'Memória de cálculo copiada.'); } catch (e) { toast('warn', 'Não foi possível copiar automaticamente.'); } break;
       case 'op-save': { const f = $('#opForm'); if (f) readOp(f); const o = S.ui.op; if (!o.ncm) { toast('warn', 'Informe o NCM antes de salvar.'); break; } const r = CR.simularOperacao(Object.assign({}, o, { ano: S.ui.sim.ano }), { regras: S.regras, premissas: S.premissas }); S.cenariosOp.push(Object.assign({}, o, { ano: S.ui.sim.ano, nome: o.nome || ((CR.TIPOS_OP[o.tipo] || {}).nome + ' ' + o.ncm), somaA: r.comp.somaA, somaN: r.comp.somaN, dif: r.comp.somaN - r.comp.somaA, precoA: r.comp.precoA, precoN: r.comp.precoN, regra: r.cls.regra ? r.cls.regra.nome : '' })); S.dirty = true; updateChrome(); toast('ok', 'Cenário salvo.'); render(); break; }
       case 'op-load': { const x = S.cenariosOp[+el.dataset.i]; if (x) { S.ui.op = Object.assign({}, OP_DEF, x); S.ui.sim.ano = x.ano; render(); window.scrollTo(0, 0); } break; }
       case 'lote-modelo': await saveFile('modelo-simulacao-operacoes.xlsx', new Blob([RTS_LOTE.modelo()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })); break;
@@ -7020,5 +7241,5 @@ table.t tr.sel td{background:var(--accent-bg)}
 </script>
 <script>/* PWA: só quando servido por http(s) (GitHub Pages); no arquivo local não faz nada */
 (function(){if(!('serviceWorker' in navigator)||location.protocol==='file:')return;navigator.serviceWorker.register('sw.js').catch(function(){});
-var V='2026.12.14-0928';fetch('versao.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.versao&&j.versao!==V){var b=document.createElement('div');b.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0b1a24;color:#e6f1f5;border:1px solid #2bc4ae;border-radius:10px;padding:10px 14px;font:13px system-ui;box-shadow:0 8px 30px rgba(0,0,0,.35)';b.innerHTML='Nova versão disponível ('+j.versao+'). <a href="#" style="color:#2bc4ae;font-weight:600;margin-left:8px">Atualizar</a>';b.querySelector('a').onclick=function(e){e.preventDefault();try{window.RTS_APP&&RTS_APP.salvarAgora&&RTS_APP.salvarAgora()}catch(_){}(window.caches?caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}):Promise.resolve()).finally(function(){location.reload()})};document.body.appendChild(b)}}).catch(function(){});})();</script></body>
+var V='2026.12.14-1509';fetch('versao.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.versao&&j.versao!==V){var b=document.createElement('div');b.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0b1a24;color:#e6f1f5;border:1px solid #2bc4ae;border-radius:10px;padding:10px 14px;font:13px system-ui;box-shadow:0 8px 30px rgba(0,0,0,.35)';b.innerHTML='Nova versão disponível ('+j.versao+'). <a href="#" style="color:#2bc4ae;font-weight:600;margin-left:8px">Atualizar</a>';b.querySelector('a').onclick=function(e){e.preventDefault();try{window.RTS_APP&&RTS_APP.salvarAgora&&RTS_APP.salvarAgora()}catch(_){}(window.caches?caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}):Promise.resolve()).finally(function(){location.reload()})};document.body.appendChild(b)}}).catch(function(){});})();</script></body>
 </html>
